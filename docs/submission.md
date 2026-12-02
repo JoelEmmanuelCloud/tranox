@@ -28,7 +28,7 @@ Safety rules built into the agent:
 - Crash recovery: after an interruption the worker reads the chain and finishes, re-queues or holds each payout instead of guessing.
 - Retries that follow Textile FX's documented errors, and a 1 USD₮ minimum that matches Textile's firm-quote minimum.
 
-Wallets: clients pay from MiniPay or any Celo wallet. Freelancers receive into a wallet that can show their local stablecoin, such as MetaMask on Celo, because MiniPay only displays USD₮, USDC and USDm. The freelancer page explains this and has a button that asks the wallet to add the token (MetaMask refused cNGN in one test), plus the token address to add by hand.
+Wallets: clients pay from MiniPay or any Celo wallet. Freelancers receive into a wallet that can show their local stablecoin, such as MetaMask on Celo, because MiniPay only displays USD₮, USDC and USDm. The freelancer page explains this and has a button that asks the wallet to add the token plus the token address to add by hand. In Godwin's MetaMask the button was refused for cNGN, but adding the token by hand worked and shows his 1,455.06 cNGN.
 
 Production setup: the pages and data routes run on Vercel at tranoxweb.com. PocketBase and the payout worker run on a Google Compute Engine server at api.tranoxweb.com. The live worker runs on that server. The agent's key is also kept on the founder's laptop for manual runs. It is not on Vercel or in the repo.
 
