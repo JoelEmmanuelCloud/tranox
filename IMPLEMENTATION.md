@@ -209,7 +209,7 @@ wFIAT tokens (wARS, wBRL, wMXN, wCOP) use 18 decimals — read `decimals()` for 
 - [x] Celoscan links to tagged Textile conversions and payouts
 - [x] Named users: freelancer names/handles, countries, jobs done, a short quote from one
 - [x] 2–3 minute demo video: https://youtu.be/qiLNXxhiJPU
-- [ ] In the submission: who the users are, how you reached them, and how gas is paid (the agent wallet pays its own gas; no relayer or sponsored gas). Users and how they were reached are in; gas is not mentioned yet
+- [x] In the submission: who the users are, how you reached them, and how gas is paid (the agent wallet pays its own gas; no relayer or sponsored gas). Users, how they were reached, and gas are all in the submission since 4 Dec
 - [x] Register a payout wallet for prizes; they are paid in CELO at the USD value
 - [x] Follow @Celo and @CeloDevs on X (required). Confirmed in the submission form
 - [x] Self-evaluate with the Loops skill: "Evaluate my project against the Stablecoin Corridors judging criteria" — fix gaps before submitting. Done 4 Dec: all four track requirements met; the weakest criterion is traction (4 tagged conversions of 1 USD₮, one outside client)
