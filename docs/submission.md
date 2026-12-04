@@ -28,6 +28,10 @@ Safety rules built into the agent:
 - Crash recovery: after an interruption the worker reads the chain and finishes, re-queues or holds each payout instead of guessing.
 - Retries that follow Textile FX's documented errors, and a 1 USD₮ minimum that matches Textile's firm-quote minimum.
 
+These rules are tested: `npm test` runs 53 checks of the approval signature, the allowlist, the per-payout and daily limits, the funding check, the single-worker lock and crash recovery. The tests use a throwaway wallet and only read from Celo mainnet, so they never spend anything.
+
+Gas: the agent wallet pays its own gas in CELO for every approval, swap and payout. There is no relayer and no sponsored gas. Clients pay the fee for their own USD₮ payment from their own wallet.
+
 Wallets: clients pay from MiniPay or any Celo wallet. Freelancers receive into a wallet that can show their local stablecoin, such as MetaMask on Celo, because MiniPay only displays USD₮, USDC and USDm. The freelancer page explains this and has a button that asks the wallet to add the token plus the token address to add by hand. In Godwin's MetaMask the button was refused for cNGN, but adding the token by hand worked and shows his 1,455.06 cNGN.
 
 Production setup: the pages and data routes run on Vercel at tranoxweb.com. PocketBase and the payout worker run on a Google Compute Engine server at api.tranoxweb.com. The live worker runs on that server. The agent's key is also kept on the founder's laptop for manual runs. It is not on Vercel or in the repo.
@@ -39,11 +43,11 @@ Production setup: the pages and data routes run on Vercel at tranoxweb.com. Pock
 - **Self Agent ID (mainnet agentId):** `210`, registered 22 Nov 2026 in the Self Agent Registry on Celo mainnet (`0xaC3DF9ABf80d0F5c020C06B04Cced27763355944`). Badge key `0x25f2102457d7255C4B38967592c1259c88e145b6`, owned by a team member's wallet after a passport check that shares only "over 18" and "not on a sanctions list". The badge key only proves a human is behind the agent; all payments still go through the one agent wallet.
 - **Attribution tag:** `celo_37620e33107f`
 - **Payout wallet on Celo:** `0x6F25FC9CB7D0a0bf92dcE5514103232fa38ba2Bc` (the founder's MiniPay wallet, separate from the agent wallet)
-- **Named user:** Godwin, a mobile developer in Port Harcourt, Nigeria, was paid 1,455.06 cNGN for "App screen fix", 35 seconds after approval. His client, Francis in Accra, Ghana, paid 1 USD₮ from his own MiniPay balance, with no top-up from us. Before this, Godwin received money through Luno.
+- **Named user:** Godwin, a mobile developer in Port Harcourt, Nigeria, was paid 1,455.06 cNGN for "App screen fix", 35 seconds after approval. His client, Francis in Accra, Ghana, paid 1 USD₮ from his own MiniPay balance, with no top-up from us. Before Tranox, Godwin was paid through Luno, which charged 0.1% and took about 5 minutes to withdraw. With Tranox it took 35 seconds.
 
   Barok, a freelancer in Indonesia, received 55,054.10 IDRX in three payouts: one was our own test run, and two were paid by the founder as client. For the last one, the agent first sent the client wallet 0.7 USD₮. Barok said: "Receiving the money was relatively easy."
 
-  The founder confirms both freelancers are outside the team and hold their own wallets. Users came from the founder's network. We have no measured time or cost savings yet.
+  The founder confirms both freelancers are outside the team and hold their own wallets. Users came from the founder's network. Textile FX's own fee on a 1 USD₮ swap was 0.02% on 4 Dec (0.000199 USD₮); the exchange rate and the agent's gas are separate costs.
 - **Team contacts:** Joel Emmanuel (founder). Email and Telegram are entered in the submission form only, not in this public repo.
 - **Founder or project handles on X:** [@joelCloud899799](https://x.com/joelCloud899799)
 - **Follow @Celo and @CeloDevs on X:** yes, confirmed by the founder on 22 Nov 2026
