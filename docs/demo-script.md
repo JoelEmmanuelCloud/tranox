@@ -39,6 +39,7 @@ Each shot lists what is on screen, the caption shown on the video, and the words
 - **Screen:** Celoscan: the payout (0xc8123fbf...)
 - **Caption:** Paid in cNGN 35 seconds after approval
 - **Say:** "Thirty-five seconds after approval, the naira was in the freelancer's wallet. Every step is a tagged, public transaction."
+- **For a future cut, not in the published video:** after the line above, say "Before Tranox, Godwin waited about five minutes and paid 0.1% to withdraw through Luno." Godwin gave these figures on 4 Dec 2026.
 
 ## 7. The freelancer sees it (1:23 to 1:33)
 
