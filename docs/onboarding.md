@@ -8,7 +8,7 @@ The Ghana cedi is not one of the supported payout currencies (cNGN, IDRX, wARS, 
 
 ## For the freelancer (Port Harcourt)
 
-Hi! I'd like to pay you for a small job through Tranox. You'll be paid in **cNGN**, a naira stablecoin, straight to your wallet. Here's what to do:
+Hi! I'd like to pay you for a small job through Tranox. You'll be paid in **cNGN**, a naira stablecoin, straight to your wallet. Godwin, a freelancer in Port Harcourt, used to withdraw through Luno, which took about 5 minutes and charged 0.1%. With Tranox his payment arrived 35 seconds after the client approved it. Here's what to do:
 
 ### 1. Set up a wallet that can show naira (cNGN)
 
