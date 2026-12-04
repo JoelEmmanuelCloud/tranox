@@ -84,32 +84,32 @@ const TAG = toDataSuffix(process.env.CELO_ATTRIBUTION_TAG!);
   - Celo mainnet: `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`
   - `register(agentURI)` → agent card JSON with name, description, payout endpoint
 - [x] Add the agent wallet in the playground (**ADD WALLET**) — keep the same wallet for the whole event; your score is tied to it. Done 21 Nov; the Celo checklist shows the tag seen on-chain and the ERC-8004 identity registered
-- [ ] Register with **Self Agent ID** (human-backed identity). **Required by the submission form** (field "Self Agent ID (mainnet agentId)"), even though the event page only recommends it. Needs a one-time passport scan in the Self app: https://docs.self.xyz/docs/agent-id/overview/
+- [x] Register with **Self Agent ID** (human-backed identity). **Required by the submission form** (field "Self Agent ID (mainnet agentId)"), even though the event page only recommends it. Needs a one-time passport scan in the Self app: https://docs.self.xyz/docs/agent-id/overview/. Done 22 Nov: agentId `210`
 
 ## Step 2 — Recruit real users (21–30 Nov, in parallel)
 
-- [ ] Line up 3–5 GoWork freelancers in any of the six corridor countries
-- [ ] Each needs a Celo wallet (MiniPay or Valora) and picks a payout currency
-- [ ] Line up at least one client willing to pay small real jobs ($10–$50)
-- [ ] Agree on real tasks (logo, translation, bug fix, copywriting)
+- [ ] Line up 3–5 GoWork freelancers in any of the six corridor countries. Two so far: Barok (Indonesia, IDRX) and Godwin (Nigeria, cNGN)
+- [x] Each needs a Celo wallet (MiniPay or Valora) and picks a payout currency
+- [x] Line up at least one client willing to pay small real jobs ($10–$50). Francis in Accra, from 23 Nov
+- [x] Agree on real tasks (logo, translation, bug fix, copywriting)
 - [ ] Keep every user independent: never send a freelancer or client gas money or USD₮, from the team or from the team's main funder. Their wallets count only if someone else funded them. New Celo users are fine
-- [ ] Note how you reached each user; the submission must say so
+- [x] Note how you reached each user; the submission must say so. The submission says they came from the founder's network
 
 ## Step 3 — Textile FX swap module (22–25 Nov)
 
 Docs: https://fx-docs.textilecredit.com/api/v2/rfq.html — keyless works (no API key needed).
 
-- [ ] `POST /v2/rfq/preview` — indicative price, check each corridor has liquidity
-- [ ] `POST /v2/rfq/request` — firm quote
+- [x] `POST /v2/rfq/preview` — indicative price, check each corridor has liquidity
+- [x] `POST /v2/rfq/request` — firm quote
   - `chainId: 42220`, `sellToken: USD₮`, `buyToken: <freelancer's stablecoin>`
   - `sellAmount` **or** `buyAmount` (exactly one), `taker: <agent wallet>`
   - `takerProof`: EIP-712 `TakerControl` signature (valid ~12 h per wallet/chain)
   - client timeout 75 s
   - store `rfqId` and `claimToken`
-- [ ] If allowance < `takerPays`: send `transactions.approval` (tagged), wait for confirmation
-- [ ] Check `now < quote.expiresAt`, else re-request
-- [ ] Send `transactions.swap` from the agent wallet (tagged)
-- [ ] `POST /v2/rfq/{id}/submit` with `{ "txHash": "0x…" }` and header `X-Rfq-Claim`
+- [x] If allowance < `takerPays`: send `transactions.approval` (tagged), wait for confirmation
+- [x] Check `now < quote.expiresAt`, else re-request
+- [x] Send `transactions.swap` from the agent wallet (tagged)
+- [x] `POST /v2/rfq/{id}/submit` with `{ "txHash": "0x…" }` and header `X-Rfq-Claim`
 - [x] Test: one real 1 USD₮ swap on mainnet to a real freelancer, in a currency with makers online (`npm run quote -- 1`), confirm the tag with `verifyTx`. Done 21 Nov with `swap:test`: 1 USD₮ to 18,350.35 IDRX, approval, swap and payout all tagged, gas 0.084 CELO total. Textile's firm quotes need at least 1 USD₮; the preview quotes smaller amounts, so a preview is not proof a size will fill
 
 Token addresses (Celo mainnet):
@@ -159,7 +159,7 @@ wFIAT tokens (wARS, wBRL, wMXN, wCOP) use 18 decimals — read `decimals()` for 
   - PocketBase stays private; the web server logs in as the superuser and shares only what the pages need. Internal payout errors are turned into plain statuses. Strict security headers, a fixed list of files, and a limit of 20 approval requests a minute per visitor
   - Tested 21 Nov on a scratch database with real Celo reads: signatures from the wrong wallet, changed amounts, replays and expired approvals are refused; a fake browser wallet paid the exact tagged transfer and saw approval errors on screen. Not yet tried in MiniPay
   - Clients can only use the pages once they are online: `npm run web` plus `cloudflared tunnel --url http://127.0.0.1:8091` (see README)
-- [ ] Agent worker picks up `queued` payouts:
+- [x] Agent worker picks up `queued` payouts:
   1. ~~Confirm the client's USD₮ has arrived~~ Done 20 Nov, see the funds check above
   2. Get a Textile quote into the freelancer's currency
   3. Approve + swap (tagged)
@@ -197,23 +197,23 @@ wFIAT tokens (wARS, wBRL, wMXN, wCOP) use 18 decimals — read `decimals()` for 
 ## Step 6 — Real usage (30 Nov–5 Dec)
 
 - [ ] Pay real jobs across as many corridors as your freelancers use
-- [ ] Targets: minimum 3 freelancers / 3 tagged conversions / 1 client; good 10+ / 15+ / 3+
+- [ ] Targets: minimum 3 freelancers / 3 tagged conversions / 1 client; good 10+ / 15+ / 3+. On 4 Dec: 2 freelancers, 4 tagged conversions, 1 outside client
 - [ ] Fix whatever real users hit
-- [ ] Respond to AskBots reviews (GitHub issues on 24 Nov and 4 Dec)
+- [x] Respond to AskBots reviews (GitHub issues on 24 Nov and 4 Dec). Only one came, issue #1 on 4 Dec (8.0 / 10); answered the same day by adding `npm test`
 - [ ] Optional: paid calls to services on https://usebuy.ai count as real use (`npm install -g @celo/buy`, Node 22+)
 
 ## Step 7 — Submit (5–6 Dec)
 
-- [ ] README: problem, flow diagram, how to run, contract/token addresses
-- [ ] Agent ERC-8004 ID and wallet address, attribution tag code
-- [ ] Celoscan links to tagged Textile conversions and payouts
-- [ ] Named users: freelancer names/handles, countries, jobs done, a short quote from one
-- [ ] 2–3 minute demo video
-- [ ] In the submission: who the users are, how you reached them, and how gas is paid (the agent wallet pays its own gas; no relayer or sponsored gas)
-- [ ] Register a payout wallet for prizes; they are paid in CELO at the USD value
-- [ ] Follow @Celo and @CeloDevs on X (required)
-- [ ] Self-evaluate with the Loops skill: "Evaluate my project against the Stablecoin Corridors judging criteria" — fix gaps before submitting
-- [ ] Submit on Loops House a day before the 7 Dec 09:00 GMT close
+- [x] README: problem, flow diagram, how to run, contract/token addresses
+- [x] Agent ERC-8004 ID and wallet address, attribution tag code
+- [x] Celoscan links to tagged Textile conversions and payouts
+- [x] Named users: freelancer names/handles, countries, jobs done, a short quote from one
+- [x] 2–3 minute demo video: https://youtu.be/qiLNXxhiJPU
+- [ ] In the submission: who the users are, how you reached them, and how gas is paid (the agent wallet pays its own gas; no relayer or sponsored gas). Users and how they were reached are in; gas is not mentioned yet
+- [x] Register a payout wallet for prizes; they are paid in CELO at the USD value
+- [x] Follow @Celo and @CeloDevs on X (required). Confirmed in the submission form
+- [x] Self-evaluate with the Loops skill: "Evaluate my project against the Stablecoin Corridors judging criteria" — fix gaps before submitting. Done 4 Dec: all four track requirements met; the weakest criterion is traction (4 tagged conversions of 1 USD₮, one outside client)
+- [x] Submit on Loops House a day before the 7 Dec 09:00 GMT close. Saved 22 Nov; it can still be updated until the close
 - [x] Open the Celo checklist and press **Find it**; Loops scans the agent wallet for its first tagged transaction. Done 21 Nov: it found the agent registration
 
 **Submission form fields** (`loops project fields --event agents-open-for-business` lists them with what is still missing):
