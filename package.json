@@ -15,6 +15,7 @@
     "swap:test": "tsx scripts/swap-test.ts",
     "worker": "tsx src/worker.ts",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
     "pb": "tsx scripts/pocketbase.ts",
     "web": "tsx src/web.ts"
   },
