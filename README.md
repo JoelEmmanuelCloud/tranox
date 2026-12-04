@@ -128,6 +128,8 @@ npm run quote -- 5        # live Textile FX prices and depth for every currency
 
    The payout moves to `paid` with the swap and payout transaction hashes. Until the client's USD₮ arrives, its `error` field says how much is still needed.
 
+To check the safety rules without spending anything, run `npm test`. It checks the client approval signature, the allowlist, the per-payout and daily limits, the funding check, the payout lock and crash recovery. It never reads `.env`: it makes a throwaway wallet, only reads from Celo mainnet, and points PocketBase and Textile FX at a closed local port.
+
 To test one payout without a client, `npm run swap:test -- <freelancer wallet> IDRX 1` converts 1 USD₮ from the agent's own funds and pays it out. Pick a currency that `npm run quote -- 1` shows with makers online. **Real money.**
 
 ### Put the pages online
