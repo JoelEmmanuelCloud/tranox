@@ -12,6 +12,8 @@ A freelancer in Lagos or Jakarta who works for a client abroad usually gets paid
 
 With Tranox the client pays in USD₮, and the freelancer receives their own currency in MiniPay or Valora a few minutes after the milestone is approved. The conversion happens on-chain at a firm Textile FX quote, and every step has a public transaction link.
 
+A real comparison: Godwin, a mobile developer in Port Harcourt, Nigeria, used to be paid through Luno, which charged him 0.1% and took about 5 minutes to withdraw. Through Tranox, his client's 1 USD₮ reached him as 1,455.06 cNGN 35 seconds after the milestone was approved. Textile FX's own fee on a 1 USD₮ swap was 0.02% on 4 Dec 2026 (0.000199 USD₮); the exchange rate and the agent's gas are separate costs.
+
 ## How it works
 
 ```mermaid
