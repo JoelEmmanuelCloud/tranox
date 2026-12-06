@@ -1,6 +1,6 @@
 import type { Address } from "viem";
 import { env, type PayoutCurrency } from "./config.js";
-import { lease, login, pb, resolveOnChain } from "./db.js";
+import { ensureLogin, lease, login, pb, resolveOnChain } from "./db.js";
 import { checkFunding } from "./funding.js";
 import { DailyCapReached, executePayout, syncSpentToday, utcDayStart } from "./payout.js";
 import { isTransient, RetryLater, SwapReverted } from "./textile.js";
@@ -166,7 +166,7 @@ async function main() {
   process.on("SIGTERM", stop);
   console.log(`payout worker ${lease.owner} running`);
   while (!stopping) {
-    const held = await lease.hold().catch((e) => {
+    const held = await ensureLogin().then(() => lease.hold()).catch((e) => {
       console.error("lock check failed", e);
       return false;
     });

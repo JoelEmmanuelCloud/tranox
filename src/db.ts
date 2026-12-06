@@ -1,4 +1,4 @@
-import PocketBase, { ClientResponseError, type RecordModel } from "pocketbase";
+import PocketBase, { ClientResponseError, isTokenExpired, type RecordModel } from "pocketbase";
 import type { Address, Hex } from "viem";
 import { env, type PayoutCurrency } from "./config.js";
 import { createLease } from "./lock.js";
@@ -48,6 +48,12 @@ export const lease = createLease(
 export async function login() {
   if (!env.pbEmail || !env.pbPassword) throw new Error("Set POCKETBASE_ADMIN_EMAIL and POCKETBASE_ADMIN_PASSWORD in .env");
   await pb.collection("_superusers").authWithPassword(env.pbEmail, env.pbPassword);
+}
+
+const RELOGIN_BEFORE_EXPIRY_S = 30 * 60;
+
+export async function ensureLogin() {
+  if (isTokenExpired(pb.authStore.token, RELOGIN_BEFORE_EXPIRY_S)) await login();
 }
 
 async function recordedTxs(excludeId: string): Promise<Set<string>> {
