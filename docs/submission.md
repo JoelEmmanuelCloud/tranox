@@ -47,7 +47,7 @@ Production setup: the pages and data routes run on Vercel at tranoxweb.com. Pock
 
   Barok, a freelancer in Indonesia, received 55,054.10 IDRX in three payouts: one was our own test run, and two were paid by the founder as client. For the last one, the agent first sent the client wallet 0.7 USD₮. Barok said: "Receiving the money was relatively easy."
 
-  Joy, a ghostwriter in Nigeria, was paid 1,748.58 cNGN for "Ghostwriting", 18 seconds after approval. Her client Godwin paid 1.2 USD₮ from his MiniPay.
+  Joy, a ghostwriter in Nigeria, was paid 1,748.58 cNGN for "Ghostwriting", 18 seconds after approval. Her client Godwin paid 1.2 USD₮ from his own MiniPay balance, with no top-up from us. Joy confirmed she received it.
 
   The founder confirms all three freelancers are outside the team and hold their own wallets. Users came from the founder's network. Textile FX's own fee on a 1 USD₮ swap was 0.02% on 4 Dec (0.000199 USD₮); the exchange rate and the agent's gas are separate costs.
 - **Team contacts:** Joel Emmanuel (founder). Email and Telegram are entered in the submission form only, not in this public repo.
