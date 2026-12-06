@@ -47,14 +47,16 @@ Production setup: the pages and data routes run on Vercel at tranoxweb.com. Pock
 
   Barok, a freelancer in Indonesia, received 55,054.10 IDRX in three payouts: one was our own test run, and two were paid by the founder as client. For the last one, the agent first sent the client wallet 0.7 USD₮. Barok said: "Receiving the money was relatively easy."
 
-  The founder confirms both freelancers are outside the team and hold their own wallets. Users came from the founder's network. Textile FX's own fee on a 1 USD₮ swap was 0.02% on 4 Dec (0.000199 USD₮); the exchange rate and the agent's gas are separate costs.
+  Joy, a ghostwriter in Nigeria, was paid 1,748.58 cNGN for "Ghostwriting", 18 seconds after approval. Her client Godwin paid 1.2 USD₮ from his MiniPay.
+
+  The founder confirms all three freelancers are outside the team and hold their own wallets. Users came from the founder's network. Textile FX's own fee on a 1 USD₮ swap was 0.02% on 4 Dec (0.000199 USD₮); the exchange rate and the agent's gas are separate costs.
 - **Team contacts:** Joel Emmanuel (founder). Email and Telegram are entered in the submission form only, not in this public repo.
 - **Founder or project handles on X:** [@joelCloud899799](https://x.com/joelCloud899799)
 - **Follow @Celo and @CeloDevs on X:** yes, confirmed by the founder on 22 Nov 2026
 
 ## Stablecoin Corridors track details
 
-- **Wallets used:** agent `0xB1eF0cEa020B273E1c30370a787B9447DfE14706`, client Francis `0x7F985C1506132DF93cBF9da5B50CeEb93a9b053b`, founder as client `0x6F25FC9CB7D0a0bf92dcE5514103232fa38ba2Bc`, freelancers Godwin `0x739fBF68a0d1fb70653Fa5D61c89845c00E1dC24` and Barok `0x105b0215a9eAB3db8AC67664Dde4cE482a5EB063`
+- **Wallets used:** agent `0xB1eF0cEa020B273E1c30370a787B9447DfE14706`, client Francis `0x7F985C1506132DF93cBF9da5B50CeEb93a9b053b`, client Godwin `0x877818f93Bbf558ACD3D1057b61A1f30FC68ED1A`, founder as client `0x6F25FC9CB7D0a0bf92dcE5514103232fa38ba2Bc`, freelancers Godwin `0x739fBF68a0d1fb70653Fa5D61c89845c00E1dC24`, Barok `0x105b0215a9eAB3db8AC67664Dde4cE482a5EB063` and Joy `0xB8E7972B4bbf7F335D21F3472248a33f5C24A853`
 - **Corridors:** USD₮ to cNGN, IDRX, wARS, wBRL, wMXN and wCOP; live payouts so far USD₮ to cNGN and USD₮ to IDRX
 - **Our own test run, no client, 21 Nov 2026:** 1 USD₮ converted to 18,350.35 IDRX and paid to Barok
   - USD₮ approval: https://celoscan.io/tx/0x7e4fbbe99cf24a9269834821e4ebd8959e638717079161024fb72ea4c94ac82e
@@ -65,6 +67,11 @@ Production setup: the pages and data routes run on Vercel at tranoxweb.com. Pock
   - USD₮ approval: https://celoscan.io/tx/0xe9e3df3e7386215a18f874d21a9e25e3892ec8068d8e66e7a247d092adbc3dac
   - Swap on Textile FX: https://celoscan.io/tx/0x764896dbab69a3d6cb973cb0ca4c711ed1f039c1695f1ea08dbb74623fc23ffb
   - Payout to Godwin: https://celoscan.io/tx/0xc8123fbfa64bfa1af430b472c914880502d136d574e2fca08c5aad55cf1eae06
+- **Godwin pays Joy in Nigeria, 6 Dec 2026 ("Ghostwriting", 1.2 USD₮ to 1,748.58 cNGN, paid 18 seconds after approval):**
+  - Client payment from MiniPay: https://celoscan.io/tx/0x1dcda475a6eb63fe4c78cb88203770b7adbc76394fda2e1c06978490fc314d98
+  - USD₮ approval: https://celoscan.io/tx/0x5f49369bb6995a1309ea892904bb39ff1cdfd66540d284814316ba222d7c9f57
+  - Swap on Textile FX: https://celoscan.io/tx/0xf11f822e2b62abbee682f6b2d5dee2e483c84eabf56b58409d6181f89bbc890e
+  - Payout to Joy: https://celoscan.io/tx/0x39ea72168101d52e2a017957526cb6465bca0caae61234ad06393fd28dfba7c1
 - **First full milestone paid through the job page, with the founder as client, 22 Nov 2026 ("Project documentation", 1 USD₮, paid to Barok in IDRX):** the client paid from MiniPay on the job page, approved with a signature, and the agent checked the funds, swapped and paid, all tagged
   - Client payment: https://celoscan.io/tx/0x8c0c53322b1595fa8a54349824a608d304dbcd2baee5a3d91db5fd5a2940308d
   - Swap on Textile FX (1 USD₮ to 18,343.62 IDRX): https://celoscan.io/tx/0x8bd24a0b0ab51c9899284bf34c51aeb8ba564a8966c2ce70867ee4a8aa955b74
@@ -80,4 +87,4 @@ Production setup: the pages and data routes run on Vercel at tranoxweb.com. Pock
 
 ## How users were reached
 
-Francis, Godwin and Barok came from the founder's network.
+Francis, Godwin, Barok and Joy came from the founder's network.
